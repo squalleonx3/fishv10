@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fish Predictor PRO v10</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="title">Fish Predictor PRO v10</div>
+      <div class="subtitle">Moon phase • solunar • pressure trend • tide heuristic • 24 jam</div>
+    </div>
+    <div class="pill" id="statusPill">Siap</div>
+  </header>
+
+  <section class="toolbar">
+    <div class="search-row">
+      <input id="locationInput" placeholder="Cari waduk, sungai, muara, tambak, pantai, spot..." />
+      <button id="searchBtn">Cari</button>
+      <button id="gpsBtn" class="secondary">GPS</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="field">
+        <label for="fishType">Target ikan</label>
+        <select id="fishType">
+          <option value="general">Semua ikan</option>
+          <option value="nila">Nila</option>
+          <option value="lele">Lele</option>
+          <option value="patin">Patin</option>
+          <option value="gabus">Gabus</option>
+          <option value="kakap">Kakap</option>
+          <option value="tuna">Tuna</option>
+          <option value="bandeng">Bandeng</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="waterType">Tipe perairan</label>
+        <select id="waterType">
+          <option value="freshwater">Air tawar</option>
+          <option value="brackish">Payau</option>
+          <option value="saltwater">Laut</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-wrap">
+    <div id="map"></div>
+  </section>
+
+  <main class="content">
+    <section class="hero card">
+      <div class="hero-left">
+        <div class="small-label">Aktivitas ikan saat ini</div>
+        <div class="score" id="score">--</div>
+        <div class="status-text" id="statusText">Menunggu lokasi</div>
+        <div class="spot-label" id="spotLabel">Belum ada lokasi dipilih</div>
+      </div>
+      <div class="chips">
+        <span class="chip" id="moonChip">Moon --</span>
+        <span class="chip" id="solunarChip">Solunar --</span>
+        <span class="chip" id="trendChip">Trend --</span>
+        <span class="chip" id="tideChip">Tide --</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Kondisi Saat Ini</div>
+      <div id="weatherNow"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Rekomendasi Memancing</div>
+      <div id="tips"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Grafik Prediksi 24 Jam</div>
+      <canvas id="chart" height="220"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Prediksi 24 Jam Kedepan</div>
+      <div id="forecast"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Jam Terbaik</div>
+      <div id="bestHours"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
